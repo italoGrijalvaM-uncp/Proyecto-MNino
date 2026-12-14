@@ -282,3 +282,23 @@ class ChatbotRiesgoPapa:
             "prediccion": prediccion,
             "respuesta": respuesta_final,
         }
+
+
+if __name__ == "__main__":
+    bot = ChatbotRiesgoPapa()
+    caso_critico = {
+        "anomalia_tsm": 1.8,
+        "fase_el_nino": 3,
+        "precipitacion_acum_mm": 8.0,
+        "temp_max_c": 22.0,
+        "temp_min_c": -1.5,
+        "humedad_relativa_pct": 35.0,
+        "humedad_suelo_pct": 19.0,
+        "etapa_fenologica": 3,
+    }
+    resultado = bot.responder(
+        "¿Qué debo hacer esta noche con mi cultivo de papa?", caso_critico
+    )
+    print("\n--- DEMO CHATBOT RUTA D ---")
+    print("Estado:", resultado["estado"])
+    print("Respuesta:", resultado["respuesta"])
