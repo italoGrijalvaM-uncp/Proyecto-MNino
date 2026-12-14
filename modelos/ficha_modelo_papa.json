@@ -1,0 +1,53 @@
+{
+  "version_modelo": "mlp_papa_v1",
+  "arquitectura": "MLPClassifier(hidden_layer_sizes=(64, 32), activation='relu')",
+  "cultivo": "Papa (Solanum tuberosum)",
+  "region": "Huancayo / Valle del Mantaro",
+  "origen_datos": "Sintético en Python (datos/datos_huancayo.csv, n=2500)",
+  "particion": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15,
+    "estrategia": "estratificada_sin_fuga"
+  },
+  "metrica_prioritaria": "Recall y F2-Score en clase 2 (Riesgo Alto) por costo de falso negativo",
+  "metricas_validacion": [
+    {
+      "modelo": "Base Trivial (Dummy)",
+      "recall_riesgo_alto": 0.0,
+      "precision_riesgo_alto": 0.0,
+      "f1_riesgo_alto": 0.0,
+      "f2_riesgo_alto": 0.0,
+      "f1_macro": 0.25480505216913785
+    },
+    {
+      "modelo": "Base Simple (LogReg)",
+      "recall_riesgo_alto": 0.5084745762711864,
+      "precision_riesgo_alto": 0.8333333333333334,
+      "f1_riesgo_alto": 0.631578947368421,
+      "f2_riesgo_alto": 0.551470588235294,
+      "f1_macro": 0.7105429417226041
+    },
+    {
+      "modelo": "Red Neuronal (MLP 64-32)",
+      "recall_riesgo_alto": 0.7796610169491526,
+      "precision_riesgo_alto": 0.8846153846153846,
+      "f1_riesgo_alto": 0.8288288288288288,
+      "f2_riesgo_alto": 0.7986111111111113,
+      "f1_macro": 0.8477844782192608
+    }
+  ],
+  "metricas_prueba": {
+    "modelo": "Red Neuronal (MLP 64-32) [TEST]",
+    "recall_riesgo_alto": 0.7931034482758621,
+    "precision_riesgo_alto": 0.7666666666666667,
+    "f1_riesgo_alto": 0.7796610169491526,
+    "f2_riesgo_alto": 0.7876712328767125,
+    "f1_macro": 0.8250986621053872
+  },
+  "graficas_generadas": [
+    "docs\\graficas\\matriz_confusion.png",
+    "docs\\graficas\\metricas_clase_riesgo_alto.png",
+    "docs\\graficas\\comparativa_lineas_base.png"
+  ]
+}

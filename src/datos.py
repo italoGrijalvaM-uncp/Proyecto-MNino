@@ -117,7 +117,7 @@ def generar_datos_sinteticos(n_muestras: int = 2000, semilla: int = 42) -> pd.Da
     })
 
     # 4. Calcular nivel de riesgo base + 3% de ruido de frontera para realismo en ML
-    riesgo = df.apply(evaluar_riesgo_agroclimatico, axis=1).to_numpy()
+    riesgo = df.apply(evaluar_riesgo_agroclimatico, axis=1).to_numpy().copy()
     indices_ruido = rng.choice(n_muestras, size=int(
         n_muestras * 0.03), replace=False)
     for idx in indices_ruido:
